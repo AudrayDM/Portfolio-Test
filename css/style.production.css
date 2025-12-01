@@ -1,0 +1,276 @@
+/* We will add CSS Nantives variables */
+
+* {
+  box-sizing: border-box;
+}
+
+/*HEADER*/
+header{
+    font-family: 'Lato', sans-serif;
+    text-decoration-color: #05676e;
+    font-size: 16px;
+    line-height:1.6;
+    font-weight:700;
+}
+.page-header {
+display: flex;
+width: 100%;
+padding: 20px;
+margin: 20px auto;
+border-bottom: 1px solid #05676e;
+}
+.page-header__item {
+  flex: 0 1 200px;
+}
+.page-header__item:last-child {
+flex-grow: 1;
+text-align: right;
+}
+.navigation-list {
+list-style-type: none;
+}
+.navigation-list li {
+display: inline-block;
+margin-left: 15px;
+}
+.navigation-list__item {
+  list-style-type: none;
+}
+.navigation-list__item--active {
+  text-decoration: none;
+}
+
+/*LINKS: The one link on Homepage*/
+a {
+color: #000080;
+background-color: peachpuff
+}
+a:visited {
+color:#05676e;
+}
+a:hover, a:focus { 
+text-decoration: none;
+}
+a:active {
+color:#05676e;
+}
+
+/*BODY*/
+body {
+font-family: 'Lato', sans-serif;
+background-color:peachpuff;
+font-weight: 400;
+font-size: 16px;
+line-height: 1.6;
+}
+h1 {
+font-size: 30px;
+font-weight: 700;
+}
+h2 {
+font-size: 24px;
+font-weight: 700;
+}
+h3 {
+font-size: 18px;
+font-weight: 700;
+}
+.profile-pic{
+  float: left;
+  width: 40%;
+  margin-right: 40px;
+  margin-left: 40px;
+  border-radius: 10%;
+}
+.profile {
+  min-width: 700px;
+  margin : 0 auto; 
+}
+button {
+border: none;
+display: inline-block;
+font-family: inherit;
+background-color: #000080;
+color: white;
+text-decoration: none;
+padding: 10px;
+border-radius: 3px;
+border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+transition-duration: 0.2s;
+transition-property: opacity;
+}
+.button {
+border: none;
+display: inline-block;
+font-family: inherit;
+background-color: #000080;
+color: white;
+text-decoration: none;
+padding: 10px;
+border-radius: 3px;
+border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+transition-duration: 0.2s;
+transition-property: opacity;
+}
+button:hover,
+button:focus {
+cursor: pointer;
+opacity: 0.8;
+}
+/*because button already defined 
+I can here add the specificities of secondary button*/
+.button_secondary {
+background-color: #056782;
+color: white;
+}
+
+ /*AboutPage*/
+ .about {
+margin: 0 auto;
+text-align: center;
+/*text-decoration: none;*/
+width: 50%;
+}
+.hobbies {
+list-style-type: none;
+}
+.hobbies li {
+display:list-item; 
+margin-left: 15px;
+}
+
+/*Footer*/
+.page-footer {
+clear: both;
+display: flex;
+flex-direction: column;
+text-align: center;
+}
+
+
+/*WorkPage*/                       
+/* start grid fallback */
+.grid__item {
+display: inline-block;
+width: 33%;
+}
+/* end grid fallback *
+/* created your first flexible grid layout using only three lines*/
+@supports (display: grid) {
+.grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+grid-gap: 20px;
+margin: 0;
+width: 80%;
+max-width: 1200px;
+}
+.grid__item {
+color: gray;
+width: auto;
+min-height: auto;
+margin: 0;
+/*/  grid/griditem/overlay*/
+position: relative;
+border: 1px solid #ccc;
+padding: 20px;
+text-align: center;
+border-radius: 8px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+cursor: pointer; 
+}
+.grid__item:last-child {
+   grid-column: 3 / 3;
+   grid-row: 1 / 3;
+}
+}
+
+/* ChatGPT  //  Overlay style did it wit Chat/ no explanation */
+.overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+opacity: 0;
+transition: opacity 0.3s ease;
+border-radius: 8px;
+}
+
+/* ChatGPT  //   Hover effects  box shadow is nice*/ 
+      .grid__item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+      .grid__item:hover .overlay {
+        opacity: 1;
+      }
+
+/*Media Queries // Responsiveness*/
+/*media query max width 500px*/
+@media all and (max-width: 500px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+/*media query width between 500px & 750 px */
+@media all and (min-width: 500px) and (max-width: 750px){
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/*media query max width 750 px++ shared code */
+@media all and (max-width: 750px) {
+  .grid {
+    grid-gap: 10px;
+  }
+  .grid__item:last-child {
+    grid-column: auto / auto;
+    grid-row: auto / auto;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}
+
+/*Animation Sun*/
+@keyframes color-change {
+  0% {
+    fill: #edc655;
+  }
+  50% {
+    fill: #fcffad;
+  }
+  100% {
+    fill: #f76414;
+  }
+}
+.sun {
+  animation: 4s color-change infinite alternate linear;
+}
+/*Animation Cloud*/
+@keyframes cloud-move {
+  from {
+    transform: translate(0, 50px);
+  }
+  to {
+    transform: translate(200px, 50px);
+  }
+}
+.cloud-front {
+  animation: 30s cloud-move infinite alternate linear;
+}
+
+/*Animation Cloud II*/
+@keyframes cloud-move-reverse {
+   from {
+    transform: translate(446px, 48px);
+  }
+  to {
+    transform: translate(100px, 48px);
+  }
+}
+.cloud-back {
+  animation: 34s cloud-move-reverse infinite alternate linear;
+}
